@@ -148,8 +148,8 @@ button.bit:hover{border-color:var(--gold)}
 .cards.counts .cnt{opacity:1}
 .cnt.odd{color:var(--red);font-weight:700}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:10px;color:var(--muted);transition:background .3s,color .3s}
-.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--felt-line);font-family:var(--mono);font-size:13px}
+.steps li{counter-increment:s;display:block;position:relative;min-height:48px;padding:10px 12px 10px 54px;border-radius:10px;color:var(--muted);transition:background .3s,color .3s}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--felt-line);font-family:var(--mono);font-size:13px}
 .steps li.on{background:rgba(220,180,92,.1);color:var(--ink)}
 .steps li.on::before{background:var(--gold);color:#1d1606;border-color:var(--gold)}
 .steps li.done::before{content:'✓';color:var(--gold);border-color:var(--gold)}
