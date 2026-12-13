@@ -1,4 +1,4 @@
-/* El Mago de la Paridad · I · el problema (bits que se estropean) */
+/* El mago binario · I · el problema (bits que se estropean) */
 (function(){
   const orig=[...'HOLA'].map(c=>c.charCodeAt(0));let bytes=orig.slice(),flipped=new Set(),last=-1;
   const box=$('#zapBytes'),txt=$('#zapText'),msg=$('#zapMsg');

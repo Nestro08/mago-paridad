@@ -1,4 +1,4 @@
-/* El Mago de la Paridad · portada animada */
+/* El mago binario · portada animada */
 (function(){
   const c=$('#heroCanvas'),ctx=c.getContext('2d');let W=0,H=0,cs=24,cols=0,rows=0,cells=[],ev=null,next=0;
   function resize(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;
@@ -23,5 +23,5 @@
     if(!reduce)requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-  const hf=$('#heroFlip');if(!reduce)setInterval(()=>{hf.classList.add('err');hf.textContent='t';setTimeout(()=>{hf.classList.remove('err');hf.textContent='d'},1300)},5200);
+  const hf=$('#heroFlip');if(!reduce)setInterval(()=>{hf.classList.add('err');hf.textContent='o';setTimeout(()=>{hf.classList.remove('err');hf.textContent='a'},1300)},5200);
 })();

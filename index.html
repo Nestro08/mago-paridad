@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Mago de la Paridad</title>
+<title>El mago binario</title>
+<meta name="description" content="Bits de paridad: el truco de magia que detecta y corrige errores. Juego interactivo sobre aritmética módulo 2, XOR y paridad bidimensional.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Bits de paridad y código de Hamming explicados con un truco de magia interactivo.">
 </head>
 <body>
 
 <nav class="top" aria-label="Secciones">
   <button data-go="problema"><b>I</b>El problema</button>
-  <button data-go="paridad"><b>II</b>Paridad</button>
-  <button data-go="truco"><b>III</b>El truco</button>
-  <button data-go="hamming"><b>IV</b>Hamming</button>
-  <button data-go="canal"><b>V</b>Canal con ruido</button>
-  <button data-go="usos"><b>VI</b>Dónde se usa</button>
+  <button data-go="xor"><b>II</b>Módulo 2 y XOR</button>
+  <button data-go="paridad"><b>III</b>Paridad simple</button>
+  <button data-go="mago"><b>IV</b>El mago binario</button>
+  <button data-go="dos"><b>V</b>Dos errores</button>
+  <button data-go="redundancia"><b>VI</b>Redundancia</button>
+  <button data-go="usos"><b>VII</b>Dónde se usa</button>
 </nav>
 
 <header class="hero">
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <div class="eyebrow">Detección y corrección de errores</div>
-    <h1>Bits de <span class="bitword">pari<span class="flipme" id="heroFlip">d</span>ad</span></h1>
-    <p class="lead">El truco de magia que detecta y corrige errores. Con un solo bit de más, un ordenador sabe que algo ha salido mal; con unos pocos más, sabe exactamente qué.</p>
+    <div class="eyebrow">Bits de paridad · el truco de magia que detecta y corrige errores</div>
+    <h1>El mago <span class="bitword">bin<span class="flipme" id="heroFlip">a</span>rio</span></h1>
+    <p class="lead">Rellena una cuadrícula, deja que el mago añada sus bits y voltea una casilla en secreto. Él sabrá cuál ha sido. Aquí descubrirás por qué: es aritmética módulo 2.</p>
     <div class="hero-cta">
-      <button class="btn" data-go="truco">Ver el truco</button>
+      <button class="btn" data-go="mago">Jugar con el mago</button>
       <button class="btn ghost" data-go="problema">Empezar por el principio</button>
     </div>
   </div>
@@ -41,8 +42,8 @@
     <div class="act"><span class="num">I.</span><span class="lbl">El problema</span></div>
     <h2>Los bits <em>se estropean</em></h2>
     <div class="text">
-      <p>Todo lo que guarda o envía un ordenador son ceros y unos. Pero el mundo físico es ruidoso: interferencias en un cable, Wi‑Fi con mala señal, un disco que envejece o incluso un rayo cósmico que atraviesa un chip de memoria. Basta con que <span class="r">un solo bit</span> cambie para que el dato sea otro.</p>
-      <p>Y lo peor: quien recibe el dato <strong>no tiene forma de saberlo</strong>. Un <code>01001000</code> estropeado sigue pareciendo un byte perfectamente normal.</p>
+      <p>Todo lo que guarda o envía un ordenador son ceros y unos. Pero el mundo físico es ruidoso: interferencias en un cable, Wi‑Fi con mala señal, un disco que envejece o un rayo cósmico que atraviesa un chip de memoria. Basta con que <span class="r">un solo bit</span> cambie para que el dato sea otro.</p>
+      <p>Y lo peor: quien recibe el dato <strong>no tiene forma de saberlo</strong>. Un byte estropeado sigue pareciendo un byte normal. Hace falta añadir bits de control: eso es la paridad.</p>
     </div>
     <div class="stage">
       <div class="stage-head">
@@ -60,15 +61,70 @@
 </section>
 
 <!-- II -->
-<section id="paridad">
+<section id="xor">
   <div class="wrap">
-    <div class="act"><span class="num">II.</span><span class="lbl">La idea</span></div>
-    <h2>Un bit que <em>vigila</em> a los demás</h2>
+    <div class="act"><span class="num">II.</span><span class="lbl">Las matemáticas del truco</span></div>
+    <h2>Aritmética <em>módulo 2</em> y XOR</h2>
     <div class="text">
-      <p>La solución más sencilla: antes de enviar, contamos cuántos unos hay y añadimos un bit extra, el <span class="k">bit de paridad</span>, para que el total de unos sea siempre <strong>par</strong>. Si al receptor le llega un número impar de unos, sabe que algo ha cambiado por el camino.</p>
-      <p>Toca los bits de datos para cambiarlos y mira cómo se ajusta la paridad. Después, envía el mensaje con 0, 1 o 2 errores.</p>
+      <p>En aritmética módulo 2 solo existen el 0 y el 1, y al sumar nos quedamos con el <strong>resto de dividir entre 2</strong>: 1 + 1 = 2, y 2 mod 2 = 0. Esa suma es exactamente la operación lógica <span class="k">XOR</span> (o exclusivo, símbolo ⊕): vale 1 cuando los bits son distintos y 0 cuando son iguales.</p>
     </div>
     <div class="stage">
+      <div class="xor-grid">
+        <div>
+          <div class="stage-title" style="margin-bottom:12px">Tabla de la suma módulo 2 = XOR</div>
+          <div class="row" style="gap:18px;align-items:center">
+            <button class="bit big" id="xa" aria-label="Bit a">1</button>
+            <span class="op">⊕</span>
+            <button class="bit big" id="xb" aria-label="Bit b">0</button>
+            <span class="op">=</span>
+            <div class="bit big res" id="xr">1</div>
+          </div>
+          <p class="muted mono" id="xsum" style="margin-top:14px;font-size:14px"></p>
+          <table class="truth" id="xtable" aria-label="Tabla de verdad de XOR">
+            <thead><tr><th>a</th><th>b</th><th>a + b</th><th>(a + b) mod 2</th><th>a ⊕ b</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="stage-title" style="margin-bottom:12px">Calcula la paridad de una fila: toca los bits</div>
+          <div class="bits" id="calcBits"></div>
+          <div class="calc" id="calcOut"></div>
+          <div class="seg" id="calcMode" role="group" aria-label="Tipo de paridad" style="margin-top:14px">
+            <button aria-pressed="true" data-m="par">Paridad par</button>
+            <button aria-pressed="false" data-m="impar">Paridad impar</button>
+          </div>
+          <div class="calc" id="calcPar"></div>
+        </div>
+      </div>
+      <div class="props">
+        <div><b>a ⊕ 0 = a</b><span>XOR con 0 no cambia nada.</span></div>
+        <div><b>a ⊕ 1 = ā</b><span>XOR con 1 invierte el bit.</span></div>
+        <div><b>a ⊕ a = 0</b><span>Un bit «se cancela» consigo mismo.</span></div>
+        <div><b>Orden libre</b><span>Conmutativa y asociativa: da igual el orden.</span></div>
+      </div>
+    </div>
+    <div class="text" style="margin-top:28px">
+      <p><strong>Por qué funciona el truco:</strong> la paridad de un grupo de bits es su suma módulo 2, es decir, el XOR de todos ellos. Si <em>un</em> bit del grupo cambia, el XOR también cambia (porque cambiar un bit es hacerle ⊕ 1). Si cambian <em>dos</em>, los dos cambios se cancelan (1 ⊕ 1 = 0) y la paridad vuelve a cuadrar.</p>
+      <p><strong>Par o impar:</strong> con paridad <span class="k">par</span> el bit de control hace que el total de unos sea par, así que vale la suma módulo 2 de los datos. Con paridad <span class="k">impar</span> el total debe ser impar, así que vale 1 ⊕ (suma módulo 2). Las dos detectan lo mismo; solo hay que ponerse de acuerdo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- III -->
+<section id="paridad">
+  <div class="wrap">
+    <div class="act"><span class="num">III.</span><span class="lbl">Una dimensión</span></div>
+    <h2>Paridad simple: <em>detecta, pero no corrige</em></h2>
+    <div class="text">
+      <p>Antes de enviar, el emisor añade un bit de paridad. El receptor recalcula la suma módulo 2 de todo lo que le llega: si no cuadra, hay error. Prueba con distintos números de errores.</p>
+    </div>
+    <div class="stage">
+      <div class="row" style="margin-bottom:10px">
+        <div class="seg" id="parMode" role="group" aria-label="Tipo de paridad">
+          <button aria-pressed="true" data-m="par">Par</button>
+          <button aria-pressed="false" data-m="impar">Impar</button>
+        </div>
+      </div>
       <div class="lane"><span class="who">Emisor</span><div class="bits" id="parTx"></div></div>
       <div class="muted mono" id="parCount" style="font-size:14px;margin-left:124px"></div>
       <div class="wire" id="parWire"><span class="pulse"></span></div>
@@ -79,222 +135,210 @@
           <button aria-pressed="false" data-k="0">0</button>
           <button aria-pressed="true" data-k="1">1</button>
           <button aria-pressed="false" data-k="2">2</button>
+          <button aria-pressed="false" data-k="3">3</button>
+          <button aria-pressed="false" data-k="4">4</button>
         </div>
         <button class="btn small" id="parSend">Transmitir</button>
       </div>
-      <div class="msg" id="parMsg">El receptor cuenta los unos al llegar. Pulsa «Transmitir».</div>
+      <div class="msg" id="parMsg">El receptor recalcula la paridad al llegar. Pulsa «Transmitir».</div>
+      <table class="mini" aria-label="Resultados por número de errores">
+        <thead><tr><th>Errores</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+        <tbody><tr><td>¿Se detecta?</td><td class="y">Sí</td><td class="n">No</td><td class="y">Sí</td><td class="n">No</td></tr>
+        <tr><td>¿Se corrige?</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr></tbody>
+      </table>
     </div>
     <div class="text" style="margin-top:28px">
-      <p><strong>El límite:</strong> la paridad detecta cualquier número <em>impar</em> de errores, pero si cambian dos bits la cuenta vuelve a salir par y el error se cuela. Además, aunque sepa que hay un fallo, <strong>no sabe dónde está</strong>, así que no puede arreglarlo. Solo puede pedir que le reenvíen el dato.</p>
-    </div>
-  </div>
-</section>
-
-<!-- III -->
-<section id="truco">
-  <div class="wrap">
-    <div class="act"><span class="num">III.</span><span class="lbl">El truco de magia</span></div>
-    <h2>Gira una carta. <em>El mago sabrá cuál.</em></h2>
-    <div class="text">
-      <p>Si ponemos los bits en una cuadrícula y añadimos un bit de paridad a <strong>cada fila y cada columna</strong>, ocurre la magia: un error estropea la paridad de una fila y de una columna a la vez, y su cruce señala la carta exacta. Saber dónde está el error es saber cómo arreglarlo: basta con darle la vuelta.</p>
-    </div>
-    <div class="stage">
-      <div class="stage-head">
-        <div class="seg" id="trickMode" role="group" aria-label="Modo">
-          <button aria-pressed="true" data-m="show">El ordenador es el mago</button>
-          <button aria-pressed="false" data-m="play">Tú eres el mago</button>
-        </div>
-        <span class="score" id="trickScore" hidden>Aciertos <b id="scoreNum">0</b> / <span id="scoreTot">0</span></span>
-      </div>
-      <div class="trick">
-        <div class="cards" id="trickGrid" aria-label="Cuadrícula de cartas"></div>
-        <div>
-          <div id="showPanel">
-            <ol class="steps" id="trickSteps">
-              <li class="on">Coloca las cartas como quieras: toca cualquiera de la cuadrícula de 5×5 para girarla.</li>
-              <li>El mago añade una fila y una columna de cartas <span class="k">✦</span> para que cada fila y cada columna tenga un número par de cartas boca arriba.</li>
-              <li>El mago se tapa los ojos. Gira <strong>una sola carta</strong>, la que quieras, incluso una del mago.</li>
-              <li>El mago busca la fila y la columna con número impar. Tu carta está en el cruce.</li>
-            </ol>
-            <div class="row" style="margin-top:18px">
-              <button class="btn ghost small" id="btnShuffle">Barajar</button>
-              <button class="btn small" id="btnWizard">Añadir cartas del mago</button>
-              <button class="btn small" id="btnGuess" disabled>¡Adivina, mago!</button>
-            </div>
-          </div>
-          <div id="playPanel" hidden>
-            <p>Ahora el truco lo haces tú. El ordenador va a remover las cartas y girar una a escondidas. Cuenta las cartas boca arriba de cada fila y columna y toca la que creas que ha girado.</p>
-            <div class="row">
-              <button class="btn small" id="btnRound">Nueva ronda</button>
-              <label class="toggle"><input type="checkbox" id="cntToggle"> Ayuda: mostrar recuentos</label>
-            </div>
-          </div>
-          <div class="msg" id="trickMsg">Coloca las cartas y pulsa «Añadir cartas del mago».</div>
-        </div>
-      </div>
+      <p><strong>Demostración.</strong> Cada error suma 1 (módulo 2) a la paridad recalculada. Con <em>k</em> errores la paridad cambia en <em>k</em> mod 2: si <em>k</em> es impar, cambia y se detecta; si <em>k</em> es par, se cancela y el error pasa desapercibido. Además, el síntoma (la paridad no cuadra) es el mismo sea cual sea el bit estropeado, así que el receptor <strong>no sabe dónde está</strong> y no puede corregirlo: solo puede pedir que se lo reenvíen.</p>
     </div>
   </div>
 </section>
 
 <!-- IV -->
-<section id="hamming">
+<section id="mago">
   <div class="wrap">
-    <div class="act"><span class="num">IV.</span><span class="lbl">El truco, en serio</span></div>
-    <h2>El código <em>de Hamming</em></h2>
+    <div class="act"><span class="num">IV.</span><span class="lbl">Dos dimensiones</span></div>
+    <h2>El mago <em>binario</em></h2>
     <div class="text">
-      <p>La cuadrícula funciona, pero gasta muchos bits extra. En 1950, Richard Hamming, en los Laboratorios Bell, encontró algo mucho más eficiente: con solo <strong>3 bits de paridad</strong> protege <strong>4 bits de datos</strong>. Es el código Hamming(7,4).</p>
-      <p>El secreto está en dónde se colocan: en las posiciones <span class="k">1, 2 y 4</span>, las potencias de dos. Cada bit de paridad vigila las posiciones cuyo número en binario tiene un 1 en «su» cifra. Si una comprobación falla, su número se suma, y el total, el <strong>síndrome</strong>, es directamente la posición del bit erróneo.</p>
+      <p>Ahora los bits van en una cuadrícula y el mago añade un bit de paridad a <strong>cada fila</strong> y a <strong>cada columna</strong>, más uno en la esquina. Si volteas una casilla, fallan exactamente una fila y una columna, y su cruce delata la casilla. El mago no mira qué tocas: solo recalcula paridades.</p>
     </div>
     <div class="stage">
-      <div class="ham">
-        <div>
-          <div class="stage-title" style="margin-bottom:10px">1 · Elige 4 bits de datos</div>
-          <div class="bits" id="hamData"></div>
-          <div class="legend">
-            <span style="color:var(--gold)">p1 vigila 1, 3, 5, 7</span>
-            <span style="color:var(--coral)">p2 vigila 2, 3, 6, 7</span>
-            <span style="color:var(--teal)">p4 vigila 4, 5, 6, 7</span>
-          </div>
-          <div class="stage-title" style="margin:18px 0 10px">2 · Palabra enviada (7 bits)</div>
-          <div class="bits" id="hamTx" style="margin-bottom:28px"></div>
-          <div class="stage-title" style="margin:8px 0 10px">3 · Palabra recibida: toca un bit para estropearlo</div>
-          <div class="bits" id="hamRx" style="margin-bottom:24px"></div>
-          <div class="checks" id="hamChecks"></div>
-          <div class="syn" id="hamSyn"></div>
-          <div class="row" style="margin-top:16px">
-            <button class="btn small" id="hamFix" disabled>Corregir</button>
-            <button class="btn small ghost" id="hamRand">Error al azar</button>
-          </div>
+      <div class="stage-head">
+        <div class="seg" id="magoMode" role="group" aria-label="Modo de juego">
+          <button aria-pressed="true" data-m="show">El ordenador es el mago</button>
+          <button aria-pressed="false" data-m="play">Tú eres el mago</button>
         </div>
-        <div>
-          <svg class="venn" id="venn" viewBox="0 0 300 290" role="img" aria-label="Diagrama de Venn de los tres grupos de paridad">
-            <circle cx="115" cy="112" r="78" fill="#dcb45c" stroke="#dcb45c" id="cA"/>
-            <circle cx="185" cy="112" r="78" fill="#e98f6c" stroke="#e98f6c" id="cB"/>
-            <circle cx="150" cy="172" r="78" fill="#62cbb9" stroke="#62cbb9" id="cC"/>
-            <text class="clabel" x="40" y="30" fill="#dcb45c">p1</text>
-            <text class="clabel" x="244" y="30" fill="#e98f6c">p2</text>
-            <text class="clabel" x="140" y="284" fill="#62cbb9">p4</text>
-            <g id="vennBits"></g>
-          </svg>
-          <p class="muted" style="font-size:14px;margin-top:10px">Cada círculo debe tener un número par de unos. El bit estropeado está en la única zona donde coinciden exactamente los círculos que fallan.</p>
+        <label class="toggle"><input type="checkbox" id="explainToggle"> Modo explicación</label>
+      </div>
+      <div class="mago">
+        <div class="board-wrap">
+          <div class="curtain" id="curtain" hidden><span>El mago se ha tapado los ojos</span></div>
+          <div class="board" id="board" aria-label="Tablero"></div>
+        </div>
+        <div class="side">
+          <div id="showPanel">
+            <div class="row" style="margin-bottom:14px">
+              <span class="muted" style="font-size:14px">Datos:</span>
+              <div class="seg" id="sizeSel" role="group" aria-label="Tamaño de los datos">
+                <button aria-pressed="false" data-n="4">4×4</button>
+                <button aria-pressed="true" data-n="5">5×5</button>
+                <button aria-pressed="false" data-n="6">6×6</button>
+                <button aria-pressed="false" data-n="7">7×7</button>
+              </div>
+            </div>
+            <ol class="steps" id="magoSteps">
+              <li class="on">Rellena la cuadrícula tocando las casillas (o usa «Al azar»).</li>
+              <li>El mago añade una fila y una columna de bits de paridad <span class="k">✦</span>.</li>
+              <li>El mago se tapa los ojos. Voltea <strong>una</strong> casilla en secreto, o dos si quieres ponerle a prueba.</li>
+              <li>El mago recalcula la paridad de cada fila y cada columna y te dice qué has hecho.</li>
+            </ol>
+            <div class="row" style="margin-top:16px" id="magoBtns">
+              <button class="btn ghost small" id="bRandom">Al azar</button>
+              <button class="btn ghost small" id="bClear">Vaciar</button>
+              <button class="btn small" id="bParity">Añadir paridad</button>
+              <button class="btn small" id="bSecret" hidden>Voltear en secreto</button>
+              <button class="btn small" id="bGuess" hidden>¡Mago, adivina!</button>
+              <button class="btn small" id="bFix" hidden>Corregir el error</button>
+              <button class="btn ghost small" id="bReveal" hidden>Ver qué volteé</button>
+              <button class="btn ghost small" id="bAgain" hidden>Otra vez</button>
+            </div>
+          </div>
+          <div id="playPanel" hidden>
+            <p>El ordenador remueve las cartas y voltea una en secreto… o a veces dos. Toca la casilla que ha cambiado o, si crees que ha volteado dos, pulsa «Hay dos errores».</p>
+            <div class="row">
+              <button class="btn small" id="bRound">Nueva ronda</button>
+              <button class="btn ghost small" id="bTwo" disabled>Hay dos errores</button>
+              <label class="toggle"><input type="checkbox" id="twoToggle" checked> Incluir rondas con 2 errores</label>
+            </div>
+            <p class="score" style="margin-top:12px">Aciertos <b id="scoreNum">0</b> / <span id="scoreTot">0</span></p>
+          </div>
+          <div class="msg" id="magoMsg">Rellena la cuadrícula y pulsa «Añadir paridad».</div>
+          <div class="explain" id="explain" hidden>
+            <div class="stage-title">Modo explicación · suma módulo 2 de cada línea</div>
+            <div class="exgrid"><div><b>Filas</b><ol id="exRows"></ol></div><div><b>Columnas</b><ol id="exCols"></ol></div></div>
+          </div>
         </div>
       </div>
-      <details>
-        <summary>Así se programa (Python)</summary>
-<pre><code>def codificar(d1, d2, d3, d4):
-    p1 = d1 ^ d2 ^ d4          # posiciones 3, 5, 7
-    p2 = d1 ^ d3 ^ d4          # posiciones 3, 6, 7
-    p4 = d2 ^ d3 ^ d4          # posiciones 5, 6, 7
-    return [p1, p2, d1, p4, d2, d3, d4]
-
-def sindrome(bits):            # bits[0] es la posición 1
-    s = 0
-    for p in (1, 2, 4):
-        paridad = 0
-        for pos in range(1, 8):
-            if pos &amp; p:
-                paridad ^= bits[pos - 1]
-        if paridad:
-            s += p
-    return s                   # 0 = correcto; si no, posición del error
-
-palabra = codificar(1, 0, 1, 1)    # [0, 1, 1, 0, 0, 1, 1]
-palabra[5] ^= 1                    # estropeamos la posición 6
-pos = sindrome(palabra)            # 6
-palabra[pos - 1] ^= 1              # ¡corregido!</code></pre>
-      </details>
     </div>
   </div>
 </section>
 
 <!-- V -->
-<section id="canal">
+<section id="dos">
   <div class="wrap">
-    <div class="act"><span class="num">V.</span><span class="lbl">La prueba de fuego</span></div>
-    <h2>Un canal <em>con ruido</em></h2>
+    <div class="act"><span class="num">V.</span><span class="lbl">El límite del truco</span></div>
+    <h2>¿Y si volteo <em>dos</em>?</h2>
     <div class="text">
-      <p>Escribe un mensaje y mándalo por un canal que estropea bits al azar. El mismo ruido afecta a tres versiones: sin protección, con un bit de paridad por carácter y con Hamming(7,4), es decir, cada carácter partido en dos bloques de 4 bits. Sube el ruido y compara.</p>
+      <p>La paridad bidimensional <strong>corrige un error y detecta dos</strong>. Con dos errores siempre falla algo, pero los síntomas no bastan para saber qué casillas cambiaron. Voltea dos casillas en este tablero y mira por qué.</p>
     </div>
     <div class="stage">
-      <div class="chan-ctrl">
-        <div class="field">
-          <label for="chanText">Mensaje</label>
-          <input type="text" id="chanText" value="Hola desde la UMH: la paridad mola" maxlength="80">
-        </div>
-        <button class="btn" id="chanSend">Enviar otra vez</button>
-      </div>
-      <div class="slider">
-        <label for="chanNoise" class="muted" style="font-size:14px">Probabilidad de que falle cada bit</label>
-        <input type="range" id="chanNoise" min="0" max="15" step="0.5" value="3">
-        <output id="chanNoiseOut" for="chanNoise">3 %</output>
-      </div>
-      <div class="outs">
-        <div class="out">
-          <h4>Sin protección</h4><span class="tag" id="tagRaw"></span>
-          <div class="txt" id="outRaw"></div>
-          <div class="meter"><i id="mRaw"></i></div><div class="stat" id="sRaw"></div>
-        </div>
-        <div class="out">
-          <h4>Bit de paridad</h4><span class="tag" id="tagPar"></span>
-          <div class="txt" id="outPar"></div>
-          <div class="meter"><i id="mPar"></i></div><div class="stat" id="sPar"></div>
-        </div>
-        <div class="out">
-          <h4>Hamming(7,4)</h4><span class="tag" id="tagHam"></span>
-          <div class="txt" id="outHam"></div>
-          <div class="meter"><i id="mHam"></i></div><div class="stat" id="sHam"></div>
+      <div class="dos">
+        <div class="board small" id="board2" aria-label="Tablero de dos errores"></div>
+        <div>
+          <div class="msg" id="dosMsg" style="margin-top:0"></div>
+          <div class="row" id="dosAlt" style="margin-top:14px" hidden>
+            <span class="muted" style="font-size:14px">Explicaciones posibles:</span>
+            <div class="seg" id="dosSeg" role="group" aria-label="Explicación posible">
+              <button aria-pressed="true" data-a="0">Pareja A</button>
+              <button aria-pressed="false" data-a="1">Pareja B</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn ghost small" id="dosReset">Empezar de nuevo</button>
+            <button class="btn ghost small" id="dosEx">Cargar un ejemplo</button>
+          </div>
         </div>
       </div>
-      <div class="key">
-        <span><i style="background:rgba(236,90,67,.35)"></i>Error que nadie ha notado</span>
-        <span><i style="background:rgba(236,90,67,.12);border:1px solid var(--red)"></i>Error detectado (habría que reenviar)</span>
-        <span><i style="box-shadow:inset 0 -2px 0 var(--gold)"></i>Error corregido automáticamente</span>
-      </div>
+    </div>
+    <div class="cases">
+      <div class="case"><h3>Filas y columnas distintas</h3><p>Fallan 2 filas y 2 columnas. Sus cruces dan 4 casillas candidatas, y dos parejas distintas (las dos diagonales del rectángulo) producen exactamente los mismos síntomas. El mago sabe que hay errores, pero no puede elegir.</p></div>
+      <div class="case"><h3>En la misma fila</h3><p>Los dos cambios se cancelan en esa fila (1 ⊕ 1 = 0), así que ninguna fila falla. Fallan 2 columnas, pero el mago no sabe en qué fila están.</p></div>
+      <div class="case"><h3>En la misma columna</h3><p>Lo mismo, girado: fallan 2 filas y ninguna columna. Error detectado, posición desconocida.</p></div>
+      <div class="case"><h3>¿Por qué siempre se detectan dos?</h3><p>Dos casillas distintas no pueden compartir a la vez fila y columna. Si no comparten fila, sus dos filas fallan; si comparten fila, sus columnas son distintas y fallan. Siempre queda algo en rojo.</p></div>
+    </div>
+    <div class="text" style="margin-top:24px">
+      <p><strong>Y con más errores:</strong> tres errores en tres esquinas de un rectángulo parecen un único error en la cuarta esquina, así que el mago «corregiría» la casilla equivocada. Cuatro errores en las cuatro esquinas de un rectángulo no hacen fallar ninguna fila ni columna y pasan desapercibidos.</p>
     </div>
   </div>
 </section>
 
 <!-- VI -->
-<section id="usos">
+<section id="redundancia">
   <div class="wrap">
-    <div class="act"><span class="num">VI.</span><span class="lbl">Fuera del escenario</span></div>
-    <h2>Dónde está <em>este truco</em> hoy</h2>
-    <div class="apps">
-      <div class="app"><span class="ic">Memoria</span><h3>RAM ECC</h3><p>Los servidores usan memoria con códigos tipo Hamming (SECDED) que corrigen 1 bit y detectan 2 en cada palabra, sin que el programa se entere.</p></div>
-      <div class="app"><span class="ic">Comunicaciones</span><h3>Puertos serie</h3><p>UART y RS‑232 permiten añadir un bit de paridad a cada carácter enviado. Es la versión más simple: detectar y pedir que se repita.</p></div>
-      <div class="app"><span class="ic">Almacenamiento</span><h3>RAID y discos</h3><p>RAID 5 guarda un bloque de paridad (XOR) de los demás discos: si uno muere, sus datos se reconstruyen a partir del resto.</p></div>
-      <div class="app"><span class="ic">Espacio y QR</span><h3>Códigos potentes</h3><p>Sondas espaciales y códigos QR usan códigos más avanzados, como Reed‑Solomon. Un QR se lee aunque le falte un trozo.</p></div>
+    <div class="act"><span class="num">VI.</span><span class="lbl">El precio del truco</span></div>
+    <h2>¿Cuántos bits <em>de más</em>?</h2>
+    <div class="text">
+      <p>La <strong>redundancia</strong> mide el coste: bits añadidos dividido entre bits de datos. Con una cuadrícula de datos de <em>n</em> filas y <em>m</em> columnas, el mago añade <em>n</em> bits (uno por fila), <em>m</em> bits (uno por columna) y 1 en la esquina.</p>
+      <p class="formula">redundancia = (n + m + 1) / (n · m)</p>
     </div>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>Método</th><th>Bits extra</th><th>Detecta 1 error</th><th>Corrige 1 error</th><th>Detecta 2 errores</th></tr></thead>
-        <tbody>
-          <tr><td>Sin protección</td><td class="mono">0</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
-          <tr><td>Bit de paridad</td><td class="mono">1 por bloque</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
-          <tr><td>Paridad 2D (el truco)</td><td class="mono">1 por fila y columna</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
-          <tr><td>Hamming(7,4)</td><td class="mono">3 por cada 4</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No (se confunde)</td></tr>
-          <tr><td>Hamming + paridad (SECDED)</td><td class="mono">4 por cada 4</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
-        </tbody>
-      </table>
+    <div class="stage">
+      <div class="red">
+        <div>
+          <div class="slider"><label for="rn" class="muted" style="font-size:14px;min-width:90px">Filas (n)</label><input type="range" id="rn" min="1" max="16" value="6"><output id="rnO" class="mono">6</output></div>
+          <div class="slider"><label for="rm" class="muted" style="font-size:14px;min-width:90px">Columnas (m)</label><input type="range" id="rm" min="1" max="16" value="6"><output id="rmO" class="mono">6</output></div>
+          <div class="redout" id="redOut"></div>
+          <div class="preview" id="redPrev" aria-hidden="true"></div>
+        </div>
+        <div>
+          <div class="stage-title" style="margin-bottom:10px">Cuadrículas cuadradas</div>
+          <table class="tbl-red">
+            <thead><tr><th>Datos</th><th>Bits de datos</th><th>Bits añadidos</th><th>Redundancia</th><th></th></tr></thead>
+            <tbody id="redTable"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
     <div class="text" style="margin-top:28px">
-      <p><strong>La idea de fondo:</strong> la redundancia cuesta espacio, pero compra fiabilidad. Cuantos más bits de control añades, más errores puedes detectar y corregir. El arte está en conseguirlo con los menos bits posibles.</p>
+      <p>Cuanto más grande es la cuadrícula, menor es el coste relativo: para un cuadrado <em>n</em>×<em>n</em> la redundancia es (2n + 1)/n², que se acerca a 2/n. Pero hay una trampa: la cuadrícula solo puede corregir <strong>un</strong> error en total, así que en un bloque grande es más probable que aparezcan dos y ya no se puedan corregir. Más bits por bloque, menos coste, menos protección.</p>
+      <p>Para comparar: la paridad simple añade 1 bit por bloque (detecta, no corrige) y repetir cada bit tres veces corrige errores con una redundancia del 200 %.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VII -->
+<section id="usos">
+  <div class="wrap">
+    <div class="act"><span class="num">VII.</span><span class="lbl">Fuera del escenario</span></div>
+    <h2>Dónde se usa <em>la paridad</em></h2>
+
+    <div class="use">
+      <div class="use-text">
+        <span class="ic">Discos</span><h3>RAID: reconstruir un disco perdido</h3>
+        <p>En RAID 4 y RAID 5, un bloque de paridad guarda el XOR de los bloques de los demás discos. Si un disco se rompe, su contenido se recupera haciendo el XOR de todos los supervivientes, porque cada dato «se cancela» consigo mismo. RAID 5 reparte la paridad entre todos los discos, pero el cálculo es el mismo.</p>
+        <div class="row"><button class="btn small" id="raidBreak">Romper un disco al azar</button><button class="btn ghost small" id="raidFix" disabled>Reconstruir con XOR</button><button class="btn ghost small" id="raidNew">Datos nuevos</button></div>
+      </div>
+      <div class="raid" id="raid"></div>
+    </div>
+
+    <div class="use">
+      <div class="use-text">
+        <span class="ic">Comunicaciones</span><h3>Puertos serie (UART)</h3>
+        <p>Los puertos serie (RS‑232, UART de microcontroladores) pueden añadir un bit de paridad a cada carácter. La configuración típica se escribe como <code>8E1</code>: 8 bits de datos, paridad par (<em>Even</em>) y 1 bit de parada; <code>8O1</code> usa paridad impar (<em>Odd</em>) y <code>8N1</code>, ninguna. Si el receptor detecta un error de paridad, descarta el carácter.</p>
+        <div class="row"><label for="uartCh" class="muted" style="font-size:14px">Carácter:</label><input id="uartCh" class="chr" maxlength="1" value="A"><div class="seg" id="uartMode" role="group" aria-label="Paridad"><button aria-pressed="true" data-m="E">8E1</button><button aria-pressed="false" data-m="O">8O1</button></div></div>
+      </div>
+      <div class="uart" id="uart"></div>
+    </div>
+
+    <div class="apps">
+      <div class="app"><span class="ic">Memorias</span><h3>RAM con paridad y ECC</h3><p>Los módulos de memoria antiguos guardaban 9 bits por byte: el noveno era de paridad. Si fallaba, el PC detenía el sistema con un «error de paridad». Las memorias ECC actuales van más allá: con varios bits de paridad que se solapan (códigos de Hamming) corrigen un error y detectan dos.</p></div>
+      <div class="app"><span class="ic">Transmisión</span><h3>VRC + LRC = el truco</h3><p>En cintas magnéticas y protocolos antiguos por bloques se combinaba un bit de paridad por carácter (VRC, <em>vertical</em>) con un carácter de paridad por bloque (LRC, <em>longitudinal</em>). Es justo la paridad bidimensional del mago.</p></div>
+      <div class="app"><span class="ic">Más allá</span><h3>Códigos correctores</h3><p>La idea de la paridad es la base de códigos más potentes: Hamming en memorias, CRC en redes Ethernet y Wi‑Fi, o Reed‑Solomon en los códigos QR, que se leen aunque les falte un trozo.</p></div>
     </div>
   </div>
 </section>
 
 <footer>
-  <span class="big">Y eso es todo. No había magia: había paridad.</span>
-  Bits de paridad y código de Hamming · demostración interactiva
+  <span class="big">No había magia: había aritmética módulo 2.</span>
+  El mago binario · bits de paridad y paridad bidimensional
 </footer>
 
 <script src="js/utils.js" defer></script>
-<script src="js/hamming-core.js" defer></script>
 <script src="js/hero.js" defer></script>
 <script src="js/ruido.js" defer></script>
+<script src="js/xor.js" defer></script>
 <script src="js/paridad.js" defer></script>
-<script src="js/truco.js" defer></script>
-<script src="js/hamming.js" defer></script>
-<script src="js/canal.js" defer></script>
+<script src="js/mago.js" defer></script>
+<script src="js/dos.js" defer></script>
+<script src="js/redundancia.js" defer></script>
+<script src="js/usos.js" defer></script>
 </body>
 </html>

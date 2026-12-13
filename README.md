@@ -1,47 +1,47 @@
-# El Mago de la Paridad
+# El mago binario
 
-Web interactiva que explica los **bits de paridad** y el **código de Hamming** a partir de un truco de magia con cartas.
+**Bits de paridad: el truco de magia que detecta y corrige errores.**
+Web interactiva (producto final, opción B «Aplicación») sobre aritmética módulo 2, paridad par e impar, paridad bidimensional y la operación XOR.
 
-## Secciones
+🔗 **Web:** https://nestro08.github.io/mago-paridad/
 
-| # | Sección | Qué se puede hacer |
-|---|---------|--------------------|
-| I | El problema | Lanzar un «rayo cósmico» sobre la palabra HOLA y ver cómo un solo bit cambia la letra. |
-| II | Bit de paridad | Elegir los bits, transmitirlos con 0, 1 o 2 errores y ver cuándo se detectan y cuándo se cuelan. |
-| III | El truco | Paridad 2D con cartas. El ordenador adivina la carta girada, o lo haces tú (con marcador). |
-| IV | Hamming(7,4) | Estropear cualquier bit y ver las comprobaciones, el síndrome y el diagrama de Venn. Corregir con un botón. |
-| V | Canal con ruido | Enviar un texto con ruido regulable y comparar: sin protección, con paridad y con Hamming. |
-| VI | Dónde se usa | RAM ECC, puertos serie, RAID, QR y una tabla comparativa. |
+## Qué cubre
+
+| # | Sección | Requisito del trabajo |
+|---|---------|-----------------------|
+| I | El problema | Motivación: un bit cambiado altera el dato sin que nadie lo note. |
+| II | Módulo 2 y XOR | La paridad como suma módulo 2 y la operación XOR (tabla interactiva y calculadora, paridad par e impar). |
+| III | Paridad simple | Demostración de que detecta cualquier número impar de errores, pero no los pares, y no corrige. |
+| IV | **El mago binario** | El juego: el usuario rellena la cuadrícula (4×4 a 7×7), la app añade la paridad, el usuario voltea casillas en secreto y la app las descubre. Modo explicación con la suma módulo 2 de cada fila y columna. Modo «Tú eres el mago» con rondas de uno y dos errores. |
+| V | Dos errores | Por qué la paridad bidimensional detecta dos errores pero no puede corregirlos (dos parejas con los mismos síntomas). |
+| VI | Redundancia | Calculadora de (n + m + 1) / (n · m) y tabla para cuadrículas de distintos tamaños. |
+| VII | Dónde se usa | RAID (reconstrucción con XOR), puertos serie (trama 8E1/8O1), memorias con paridad y ECC, VRC + LRC. |
 
 ## Estructura
 
 ```
-index.html            página principal
-css/styles.css        estilos (tapete verde, cartas, animaciones)
-js/utils.js           utilidades compartidas y navegación
-js/hamming-core.js    codificar / comprobar / decodificar Hamming(7,4)
-js/hero.js            animación de la portada (canvas)
-js/ruido.js           sección I
-js/paridad.js         sección II
-js/truco.js           sección III
-js/hamming.js         sección IV
-js/canal.js           sección V
-img/favicon.svg       icono
-codigo/hamming.py     el algoritmo en Python (ejecutable)
-codigo/Hamming.java   el algoritmo en Java (ejecutable)
+index.html             página
+css/styles.css         estilos y animaciones
+js/utils.js            utilidades, tablero de cartas, XOR de filas/columnas, añadir paridad
+js/hero.js             animación de la portada
+js/ruido.js            I
+js/xor.js              II
+js/paridad.js          III
+js/mago.js             IV · el juego
+js/dos.js              V
+js/redundancia.js      VI
+js/usos.js             VII · RAID y UART
+codigo/paridad2d.py    el algoritmo en Python
+codigo/Paridad2D.java  el algoritmo en Java
 ```
 
-No necesita servidor ni instalar nada: es HTML, CSS y JavaScript sin librerías. Para verla en local, abre `index.html` en el navegador.
+Sin librerías ni servidor: HTML, CSS y JavaScript. Para verla en local, abre `index.html`.
 
-## Publicar en GitHub Pages
-
-1. Crea un repositorio público y sube todo el contenido de esta carpeta (no la carpeta en sí).
-2. Ve a **Settings → Pages**, elige la rama `main` y la carpeta `/ (root)`, y guarda.
-3. En un par de minutos estará en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+El mago **no hace trampa**: para adivinar solo recalcula la paridad de filas y columnas (`failing()` en `js/utils.js`); la lista de casillas volteadas solo se usa para el botón «Ver qué volteé».
 
 ## Probar el código
 
 ```bash
-python codigo/hamming.py
-javac codigo/Hamming.java && java -cp codigo Hamming
+python codigo/paridad2d.py
+javac codigo/Paridad2D.java && java -cp codigo Paridad2D
 ```
