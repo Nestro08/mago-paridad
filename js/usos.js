@@ -26,9 +26,9 @@
     const data=[0,1,2,3,4,5,6,7].map(k=>(code>>k)&1),ones=data.reduce((a,b)=>a+b,0);
     const p=um==='E'?ones%2:1^(ones%2);
     const frame=[['Inicio',0,'s'],...data.map((b,i)=>['d'+i,b,'d']),['Paridad',p,'p'],['Parada',1,'s']];
-    const W=36,H=34,y=v=>v?6:H-6;
-    let pts=`0,${y(1)} 14,${y(1)}`;frame.forEach(([, b],i)=>{const x=14+i*W;pts+=` ${x},${y(b)} ${x+W},${y(b)}`});pts+=` ${14+frame.length*W+14},${y(1)}`;
-    $('#uart').innerHTML=`<svg viewBox="0 0 ${frame.length*W+28} ${H}" class="wave" aria-hidden="true"><polyline points="${pts}"/></svg>
+    const W=40,H=34,y=v=>v?6:H-6;
+    let pts='';frame.forEach(([, b],i)=>{pts+=` ${i*W},${y(b)} ${(i+1)*W},${y(b)}`});
+    $('#uart').innerHTML=`<svg viewBox="0 0 ${frame.length*W} ${H}" preserveAspectRatio="none" class="wave" aria-hidden="true"><polyline points="${pts}"/></svg>
       <div class="frame">${frame.map(([l,b,t])=>`<div class="fb ${t}${b?' one':''}"><b>${b}</b><small>${l}</small></div>`).join('')}</div>
       <p class="muted mono" style="font-size:13px;margin-top:10px">«${ch}» = ${code} = ${code.toString(2).padStart(8,'0')} · ${ones} unos → paridad ${um==='E'?'par':'impar'} = ${p}</p>`;
   }

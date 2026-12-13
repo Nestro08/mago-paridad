@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=3">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -18,9 +18,10 @@
   <button data-go="xor"><b>II</b>Módulo 2 y XOR</button>
   <button data-go="paridad"><b>III</b>Paridad simple</button>
   <button data-go="mago"><b>IV</b>El mago binario</button>
-  <button data-go="dos"><b>V</b>Dos errores</button>
-  <button data-go="redundancia"><b>VI</b>Redundancia</button>
-  <button data-go="usos"><b>VII</b>Dónde se usa</button>
+  <button data-go="como"><b>V</b>¿Cómo funciona?</button>
+  <button data-go="dos"><b>VI</b>Dos errores</button>
+  <button data-go="redundancia"><b>VII</b>Redundancia</button>
+  <button data-go="usos"><b>VIII</b>Dónde se usa</button>
 </nav>
 
 <header class="hero">
@@ -66,7 +67,7 @@
     <div class="act"><span class="num">II.</span><span class="lbl">Las matemáticas del truco</span></div>
     <h2>Aritmética <em>módulo 2</em> y XOR</h2>
     <div class="text">
-      <p>En aritmética módulo 2 solo existen el 0 y el 1, y al sumar nos quedamos con el <strong>resto de dividir entre 2</strong>: 1 + 1 = 2, y 2 mod 2 = 0. Esa suma es exactamente la operación lógica <span class="k">XOR</span> (o exclusivo, símbolo ⊕): vale 1 cuando los bits son distintos y 0 cuando son iguales.</p>
+      <p>En aritmética módulo 2 solo existen el 0 y el 1, y al sumar nos quedamos con el <strong>resto de dividir entre 2</strong>: 1 + 1 = 2, y 2 mod 2 = 0. Esa suma es exactamente la operación lógica <span class="k">XOR</span> (o exclusivo, símbolo <span class="x">⊕</span>): vale 1 cuando los bits son distintos y 0 cuando son iguales.</p>
     </div>
     <div class="stage">
       <div class="xor-grid">
@@ -104,8 +105,8 @@
       </div>
     </div>
     <div class="text" style="margin-top:28px">
-      <p><strong>Por qué funciona el truco:</strong> la paridad de un grupo de bits es su suma módulo 2, es decir, el XOR de todos ellos. Si <em>un</em> bit del grupo cambia, el XOR también cambia (porque cambiar un bit es hacerle ⊕ 1). Si cambian <em>dos</em>, los dos cambios se cancelan (1 ⊕ 1 = 0) y la paridad vuelve a cuadrar.</p>
-      <p><strong>Par o impar:</strong> con paridad <span class="k">par</span> el bit de control hace que el total de unos sea par, así que vale la suma módulo 2 de los datos. Con paridad <span class="k">impar</span> el total debe ser impar, así que vale 1 ⊕ (suma módulo 2). Las dos detectan lo mismo; solo hay que ponerse de acuerdo.</p>
+      <p><strong>Por qué funciona el truco:</strong> la paridad de un grupo de bits es su suma módulo 2, es decir, el XOR de todos ellos. Si <em>un</em> bit del grupo cambia, el XOR también cambia (porque cambiar un bit es hacerle <span class="x">⊕</span> 1). Si cambian <em>dos</em>, los dos cambios se cancelan (<span class="x">1 ⊕ 1 = 0</span>) y la paridad vuelve a cuadrar.</p>
+      <p><strong>Par o impar:</strong> con paridad <span class="k">par</span> el bit de control hace que el total de unos sea par, así que vale la suma módulo 2 de los datos. Con paridad <span class="k">impar</span> el total debe ser impar, así que vale <span class="x">1 ⊕ (suma mod 2)</span>. Las dos detectan lo mismo; solo hay que ponerse de acuerdo.</p>
     </div>
   </div>
 </section>
@@ -223,9 +224,36 @@
 </section>
 
 <!-- V -->
+<section id="como">
+  <div class="wrap">
+    <div class="act"><span class="num">V.</span><span class="lbl">Paso a paso</span></div>
+    <h2>¿Cómo <em>funciona</em>?</h2>
+    <div class="text">
+      <p>Este es el ejemplo resuelto a mano de la ficha técnica, calculado por la aplicación paso a paso. Avanza con «Siguiente» y comprueba cada suma módulo 2.</p>
+    </div>
+    <div class="stage">
+      <div class="como">
+        <div class="board small" id="board3" aria-label="Tablero del ejemplo"></div>
+        <div>
+          <div class="stage-title" id="comoStep"></div>
+          <h3 id="comoTitle" style="margin:6px 0 10px"></h3>
+          <div class="como-text" id="comoText"></div>
+          <div class="row" style="margin-top:18px">
+            <button class="btn ghost small" id="comoPrev">Anterior</button>
+            <button class="btn small" id="comoNext">Siguiente</button>
+            <button class="btn ghost small" id="comoLoad">Probar este ejemplo en el juego</button>
+          </div>
+          <div class="dots" id="comoDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VI -->
 <section id="dos">
   <div class="wrap">
-    <div class="act"><span class="num">V.</span><span class="lbl">El límite del truco</span></div>
+    <div class="act"><span class="num">VI.</span><span class="lbl">El límite del truco</span></div>
     <h2>¿Y si volteo <em>dos</em>?</h2>
     <div class="text">
       <p>La paridad bidimensional <strong>corrige un error y detecta dos</strong>. Con dos errores siempre falla algo, pero los síntomas no bastan para saber qué casillas cambiaron. Voltea dos casillas en este tablero y mira por qué.</p>
@@ -251,7 +279,7 @@
     </div>
     <div class="cases">
       <div class="case"><h3>Filas y columnas distintas</h3><p>Fallan 2 filas y 2 columnas. Sus cruces dan 4 casillas candidatas, y dos parejas distintas (las dos diagonales del rectángulo) producen exactamente los mismos síntomas. El mago sabe que hay errores, pero no puede elegir.</p></div>
-      <div class="case"><h3>En la misma fila</h3><p>Los dos cambios se cancelan en esa fila (1 ⊕ 1 = 0), así que ninguna fila falla. Fallan 2 columnas, pero el mago no sabe en qué fila están.</p></div>
+      <div class="case"><h3>En la misma fila</h3><p>Los dos cambios se cancelan en esa fila (<span class="x">1 ⊕ 1 = 0</span>), así que ninguna fila falla. Fallan 2 columnas, pero el mago no sabe en qué fila están.</p></div>
       <div class="case"><h3>En la misma columna</h3><p>Lo mismo, girado: fallan 2 filas y ninguna columna. Error detectado, posición desconocida.</p></div>
       <div class="case"><h3>¿Por qué siempre se detectan dos?</h3><p>Dos casillas distintas no pueden compartir a la vez fila y columna. Si no comparten fila, sus dos filas fallan; si comparten fila, sus columnas son distintas y fallan. Siempre queda algo en rojo.</p></div>
     </div>
@@ -261,14 +289,14 @@
   </div>
 </section>
 
-<!-- VI -->
+<!-- VII -->
 <section id="redundancia">
   <div class="wrap">
-    <div class="act"><span class="num">VI.</span><span class="lbl">El precio del truco</span></div>
+    <div class="act"><span class="num">VII.</span><span class="lbl">El precio del truco</span></div>
     <h2>¿Cuántos bits <em>de más</em>?</h2>
     <div class="text">
       <p>La <strong>redundancia</strong> mide el coste: bits añadidos dividido entre bits de datos. Con una cuadrícula de datos de <em>n</em> filas y <em>m</em> columnas, el mago añade <em>n</em> bits (uno por fila), <em>m</em> bits (uno por columna) y 1 en la esquina.</p>
-      <p class="formula">redundancia = (n + m + 1) / (n · m)</p>
+      <p class="formula">redundancia = <span>(n + m + 1) / (n · m)</span></p>
     </div>
     <div class="stage">
       <div class="red">
@@ -281,7 +309,7 @@
         <div>
           <div class="stage-title" style="margin-bottom:10px">Cuadrículas cuadradas</div>
           <table class="tbl-red">
-            <thead><tr><th>Datos</th><th>Bits de datos</th><th>Bits añadidos</th><th>Redundancia</th><th></th></tr></thead>
+            <thead><tr><th>Datos</th><th>Bits datos</th><th>Añadidos</th><th>Redundancia</th><th></th></tr></thead>
             <tbody id="redTable"></tbody>
           </table>
         </div>
@@ -294,10 +322,10 @@
   </div>
 </section>
 
-<!-- VII -->
+<!-- VIII -->
 <section id="usos">
   <div class="wrap">
-    <div class="act"><span class="num">VII.</span><span class="lbl">Fuera del escenario</span></div>
+    <div class="act"><span class="num">VIII.</span><span class="lbl">Fuera del escenario</span></div>
     <h2>Dónde se usa <em>la paridad</em></h2>
 
     <div class="use">
@@ -320,7 +348,7 @@
 
     <div class="apps">
       <div class="app"><span class="ic">Memorias</span><h3>RAM con paridad y ECC</h3><p>Los módulos de memoria antiguos guardaban 9 bits por byte: el noveno era de paridad. Si fallaba, el PC detenía el sistema con un «error de paridad». Las memorias ECC actuales van más allá: con varios bits de paridad que se solapan (códigos de Hamming) corrigen un error y detectan dos.</p></div>
-      <div class="app"><span class="ic">Transmisión</span><h3>VRC + LRC = el truco</h3><p>En cintas magnéticas y protocolos antiguos por bloques se combinaba un bit de paridad por carácter (VRC, <em>vertical</em>) con un carácter de paridad por bloque (LRC, <em>longitudinal</em>). Es justo la paridad bidimensional del mago.</p></div>
+      <div class="app"><span class="ic">Transmisión</span><h3>VRC y LRC: el truco</h3><p>En cintas magnéticas y protocolos antiguos por bloques se combinaba un bit de paridad por carácter (VRC, <em>vertical</em>) con un carácter de paridad por bloque (LRC, <em>longitudinal</em>). Es justo la paridad bidimensional del mago.</p></div>
       <div class="app"><span class="ic">Más allá</span><h3>Códigos correctores</h3><p>La idea de la paridad es la base de códigos más potentes: Hamming en memorias, CRC en redes Ethernet y Wi‑Fi, o Reed‑Solomon en los códigos QR, que se leen aunque les falte un trozo.</p></div>
     </div>
   </div>
@@ -331,14 +359,15 @@
   El mago binario · bits de paridad y paridad bidimensional
 </footer>
 
-<script src="js/utils.js" defer></script>
-<script src="js/hero.js" defer></script>
-<script src="js/ruido.js" defer></script>
-<script src="js/xor.js" defer></script>
-<script src="js/paridad.js" defer></script>
-<script src="js/mago.js" defer></script>
-<script src="js/dos.js" defer></script>
-<script src="js/redundancia.js" defer></script>
-<script src="js/usos.js" defer></script>
+<script src="js/utils.js?v=3" defer></script>
+<script src="js/hero.js?v=3" defer></script>
+<script src="js/ruido.js?v=3" defer></script>
+<script src="js/xor.js?v=3" defer></script>
+<script src="js/paridad.js?v=3" defer></script>
+<script src="js/mago.js?v=3" defer></script>
+<script src="js/como.js?v=3" defer></script>
+<script src="js/dos.js?v=3" defer></script>
+<script src="js/redundancia.js?v=3" defer></script>
+<script src="js/usos.js?v=3" defer></script>
 </body>
 </html>

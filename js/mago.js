@@ -30,7 +30,7 @@
   function renderExplain(){
     const box=$('#explain');const on=explain&&shown&&phase!=='secret'&&phase!=='shuffle';box.hidden=!on;if(!on)return;
     const line=(arr,label)=>{const s=arr.reduce((a,b)=>a+b,0),x=s%2;
-      return `<li class="${x?'ko':'ok'}"><span>${label}</span> ${arr.join('⊕')} = ${x} ${x?'✗':'✓'}</li>`};
+      return `<li class="${x?'ko':'ok'}"><span>${label}</span><code>${arr.join('⊕')}</code><em>= ${x} ${x?'✗':'✓'}</em></li>`};
     $('#exRows').innerHTML=g.map((row,r)=>line(row,r===n?'P':'F'+(r+1))).join('');
     $('#exCols').innerHTML=g.map((_,c)=>line(g.map(row=>row[c]),c===n?'P':'C'+(c+1))).join('');
   }
@@ -141,5 +141,12 @@
     $('#showPanel').hidden=mode!=='show';$('#playPanel').hidden=mode!=='play';$('#curtain').hidden=true;
     if(mode==='show'){toFill(false);btn('bRandom').click()}else round();
   });
+  /* Carga un ejemplo concreto (lo usa la sección «¿Cómo funciona?») */
+  window.magoLoad=d=>{
+    if(mode!=='show')document.querySelector('#magoMode button[data-m="show"]').click();
+    n=d.length;document.querySelectorAll('#sizeSel button').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.n===n));
+    toFill(false);d.forEach((row,r)=>row.forEach((v,c)=>g[r][c]=v));render();
+    say('Cargado el ejemplo de «¿Cómo funciona?». Pulsa «Añadir paridad» y luego voltea la casilla (2, 3).');
+  };
   toFill(false);btn('bRandom').click();
 })();

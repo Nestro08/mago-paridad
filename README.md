@@ -13,9 +13,10 @@ Web interactiva (producto final, opción B «Aplicación») sobre aritmética m�
 | II | Módulo 2 y XOR | La paridad como suma módulo 2 y la operación XOR (tabla interactiva y calculadora, paridad par e impar). |
 | III | Paridad simple | Demostración de que detecta cualquier número impar de errores, pero no los pares, y no corrige. |
 | IV | **El mago binario** | El juego: el usuario rellena la cuadrícula (4×4 a 7×7), la app añade la paridad, el usuario voltea casillas en secreto y la app las descubre. Modo explicación con la suma módulo 2 de cada fila y columna. Modo «Tú eres el mago» con rondas de uno y dos errores. |
-| V | Dos errores | Por qué la paridad bidimensional detecta dos errores pero no puede corregirlos (dos parejas con los mismos síntomas). |
-| VI | Redundancia | Calculadora de (n + m + 1) / (n · m) y tabla para cuadrículas de distintos tamaños. |
-| VII | Dónde se usa | RAID (reconstrucción con XOR), puertos serie (trama 8E1/8O1), memorias con paridad y ECC, VRC + LRC. |
+| V | ¿Cómo funciona? | Ejemplo de la ficha técnica resuelto paso a paso (sumas módulo 2 de cada fila y columna), cargable en el juego. |
+| VI | Dos errores | Por qué la paridad bidimensional detecta dos errores pero no puede corregirlos (dos parejas con los mismos síntomas). |
+| VII | Redundancia | Calculadora de (n + m + 1) / (n · m) y tabla para cuadrículas de distintos tamaños. |
+| VIII | Dónde se usa | RAID (reconstrucción con XOR), puertos serie (trama 8E1/8O1), memorias con paridad y ECC, VRC + LRC. |
 
 ## Estructura
 
@@ -28,9 +29,10 @@ js/ruido.js            I
 js/xor.js              II
 js/paridad.js          III
 js/mago.js             IV · el juego
-js/dos.js              V
-js/redundancia.js      VI
-js/usos.js             VII · RAID y UART
+js/como.js             V · ¿Cómo funciona? (paso a paso)
+js/dos.js              VI
+js/redundancia.js      VII
+js/usos.js             VIII · RAID y UART
 codigo/paridad2d.py    el algoritmo en Python
 codigo/Paridad2D.java  el algoritmo en Java
 ```
